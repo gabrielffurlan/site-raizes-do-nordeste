@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Raízes do Nordeste - Rede de Franquias</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner"></i>
+            <p>Processando...</p>
+        </div>
+    </div>
+
+    <div class="app">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Raízes do Nordeste</h1>
+                </div>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn" data-page="login" id="loginNavBtn">Login</button>
+                <button class="nav-btn" data-page="franchise">Franquias</button>
+                <button class="nav-btn" data-page="menu">Cardápio</button>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div id="userInfoArea" style="display:none;" class="user-info">
+                    <span><i class="fas fa-user"></i> <span id="userNameSpan"></span></span>
+                    <span class="points"><i class="fas fa-star"></i> <span id="pointsSpan">0</span> pts</span>
+                    <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TELA DE LOGIN -->
+        <div id="loginPage" class="page active-page">
+            <div class="login-container">
+                <div class="logo-icon" style="font-size: 4rem; margin-bottom: 1rem;">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <h2>Raízes do Nordeste</h2>
+                <p class="subtitle">Faça login ou crie sua conta</p>
+
+                <form id="loginForm">
+                    <input type="text" id="username" class="login-input" placeholder="Usuário" required
+                        autocomplete="off">
+                    <input type="password" id="password" class="login-input" placeholder="Senha" required>
+
+                    <div class="lgpd-checkbox-container">
+                        <input type="checkbox" id="lgpdCheckbox">
+                        <label for="lgpdCheckbox">
+                            Aceito o tratamento dos meus dados conforme a <a href="#" id="lgpdLink">LGPD</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="login-btn">Entrar</button>
+                    <div id="loginError" class="login-error"></div>
+                </form>
+
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-text">ou</div>
+                    <div class="divider-line"></div>
+                </div>
+
+                <button id="createAccountBtn" class="create-account-btn">
+                    <i class="fas fa-user-plus"></i> Criar nova conta
+                </button>
+
+                <div class="demo-info">
+                    <p><i class="fas fa-info-circle"></i> <strong>Dados para acesso:</strong></p>
+                    <p>Usuário: <strong>gabriel</strong><br>Senha: <strong>1234</strong></p>
+                    <p style="margin-top: 0.5rem; font-size: 0.8rem;">Ou crie sua própria conta!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página Seleção de Franquia -->
+        <div id="franchisePage" class="page">
+            <h2><i class="fas fa-store"></i> Escolha sua unidade</h2>
+            <div class="franchise-grid">
+                <div class="franchise-card" data-franchise="São Paulo - SP">
+                    <i class="fas fa-city"></i>
+                    <h3>São Paulo - SP</h3>
+                    <p>Unidade Paulista</p>
+                </div>
+                <div class="franchise-card" data-franchise="Rio de Janeiro - RJ">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <h3>Rio de Janeiro - RJ</h3>
+                    <p>Unidade Carioca</p>
+                </div>
+                <div class="franchise-card" data-franchise="Fortaleza - CE">
+                    <i class="fas fa-sun"></i>
+                    <h3>Fortaleza - CE</h3>
+                    <p>Unidade Matriz</p>
+                </div>
+            </div>
+            <button class="confirm-btn" id="confirmFranchiseBtn">Confirmar unidade</button>
+        </div>
+
+        <!-- Página Cardápio -->
+        <div id="menuPage" class="page">
+            <h2><i class="fas fa-utensils"></i> Nosso Cardápio</h2>
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+
+        <!-- Modal LGPD Info -->
+        <div id="lgpdInfoModal" class="payment-modal" style="z-index: 2100;">
+            <div class="payment-content">
+                <h3><i class="fas fa-shield-alt"></i> Lei Geral de Proteção de Dados</h3>
+                <div style="margin: 1rem 0; text-align: left;">
+                    <p>A LGPD (Lei nº 13.709/2018) garante a proteção dos seus dados pessoais.</p>
+                    <br>
+                    <p><strong>Na Raízes do Nordeste, seus dados serão utilizados para:</strong></p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Processar seus pedidos</li>
+                        <li>Acumular pontos no programa de fidelidade</li>
+                        <li>Enviar comunicações sobre sua conta</li>
+                    </ul>
+                    <br>
+                    <p>Seus dados são seguros e não serão compartilhados com terceiros sem seu consentimento.</p>
+                </div>
+                <button id="closeLgpdInfoBtn" style="background:#d4522b; color:white;">Entendi</button>
+            </div>
+        </div>
+
+        <!-- Carrinho Sidebar -->
+        <div id="cartOverlay" class="cart-overlay">
+            <div class="cart-sidebar">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <h3><i class="fas fa-shopping-cart"></i> Seu Pedido</h3>
+                    <button id="closeCartBtn"
+                        style="background:none; border:none; font-size:1.8rem; cursor:pointer;">&times;</button>
+                </div>
+                <div id="cartItemsList" class="cart-items"></div>
+                <div class="points-info" id="cartPointsInfo"></div>
+                <div id="cartTotal" class="cart-total">Total: R$ 0,00</div>
+                <button id="checkoutBtn" class="checkout-btn">💰 Finalizar Pedido</button>
+            </div>
+        </div>
+
+        <!-- Modal Pagamento -->
+        <div id="paymentModal" class="payment-modal">
+            <div class="payment-content">
+                <h3><i class="fas fa-credit-card"></i> Dados de Pagamento</h3>
+                <input type="text" placeholder="Número do Cartão" value="4111 1111 1111 1111">
+                <input type="text" placeholder="Nome no Cartão" value="USUARIO RAÍZES">
+                <input type="text" placeholder="Validade (MM/AA)" value="12/28">
+                <input type="text" placeholder="CVV" value="123">
+                <select>
+                    <option>Crédito</option>
+                    <option>Débito</option>
+                </select>
+                <button id="confirmPaymentBtn">Confirmar Pagamento</button>
+                <button id="cancelPaymentBtn" style="background:#ccc; margin-top: 0.5rem;">Cancelar</button>
+            </div>
+        </div>
+
+        <!-- Modal Criar Conta -->
+        <div id="createAccountModal" class="payment-modal" style="z-index: 2100;">
+            <div class="payment-content">
+                <h3><i class="fas fa-user-plus"></i> Criar Nova Conta</h3>
+                <input type="text" id="newUsername" placeholder="Usuário" required>
+                <input type="text" id="newName" placeholder="Nome completo" required>
+                <input type="password" id="newPassword" placeholder="Senha (mínimo 4 caracteres)" required>
+                <button id="confirmCreateAccountBtn">Criar Conta</button>
+                <button id="cancelCreateAccountBtn" style="background:#ccc; margin-top: 0.5rem;">Cancelar</button>
+                <div id="createAccountError"
+                    style="color:#d4522b; margin-top: 0.5rem; font-size:0.8rem; text-align:center;"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© Raízes do Nordeste | Desenvolvido por: Gabriel FF</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
